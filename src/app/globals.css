@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FBFBFB;
+  --color-ink: #000022;
+  --color-accent: #EABA6B;
+  --color-accent-light: #F5DCA0;
+  --color-surface: #F0F0F0;
+  --color-surface-dark: #E5E5E5;
+  --color-muted: #6B7280;
+  --color-border: #D1D5DB;
+  --color-border-dark: #9CA3AF;
+
+  --font-display: "Source Serif 4", "Georgia", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* MapLibre overrides */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+}
+
+/* React Flow overrides */
+.react-flow__node {
+  font-family: var(--font-body) !important;
+}
