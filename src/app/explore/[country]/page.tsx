@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { countries, getCountryById } from "@/data/countries";
 import { getLawsByCountry } from "@/data/laws";
 import { getResearchByCountry } from "@/data/research";
+import LawVsReality from "@/components/explore/LawVsReality";
 
 interface Props {
   params: Promise<{ country: string }>;
@@ -331,6 +332,9 @@ export default async function CountryProfilePage({ params }: Props) {
             </div>
           </section>
         )}
+
+        {/* Law vs Reality */}
+        <LawVsReality countryCode={country.code} countryName={country.name} />
       </div>
     </div>
   );
