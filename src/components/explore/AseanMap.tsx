@@ -61,7 +61,7 @@ export default function AseanMap() {
         });
 
         new maplibregl.Marker({ element: el })
-          .setLngLat(country.coordinates)
+          .setLngLat(country.coordinates as [number, number])
           .addTo(map);
       });
 

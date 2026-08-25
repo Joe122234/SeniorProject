@@ -16,6 +16,9 @@ export interface Law {
   effectiveDate: string;
   lastVerified: string;
   status: "active" | "amended" | "repealed";
+  legalCitation: string;
+  enforcementMechanism: string;
+  penalties: string;
 }
 
 export type LawCategory =

@@ -20,6 +20,9 @@ export const laws: Law[] = [
     effectiveDate: "2022-06-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "PDPA B.E. 2562, §§ 21-24, 37-38",
+    enforcementMechanism: "Personal Data Protection Committee (PDPC) investigates complaints, conducts audits, and issues compliance directions.",
+    penalties: "Administrative fines up to THB 5 million; Criminal penalties up to 1 year imprisonment and/or THB 1 million; Private right of action for actual + 2x punitive damages",
   },
   {
     id: "th-labour",
@@ -39,6 +42,9 @@ export const laws: Law[] = [
     effectiveDate: "1998-08-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Labour Protection Act B.E. 2541, §§ 33-39, 54, 118",
+    enforcementMechanism: "Department of Labour Protection and Welfare conducts workplace inspections. Labour courts handle disputes with expedited procedures.",
+    penalties: "Fines THB 50,000-200,000 per violation; Criminal penalties up to 6 months imprisonment; Back pay + damages to workers",
   },
   {
     id: "th-foreign-business",
@@ -58,6 +64,9 @@ export const laws: Law[] = [
     effectiveDate: "1999-02-24",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Foreign Business Act B.E. 2542, §§ 4, 6, 18, 36",
+    enforcementMechanism: "Foreign Business Administration issues certificates. Courts can order dissolution. BOI provides alternative path for promoted companies.",
+    penalties: "Fine THB 100,000-1,000,000; Imprisonment up to 3 years; Court-ordered company dissolution",
   },
   // Singapore
   {
@@ -78,6 +87,9 @@ export const laws: Law[] = [
     effectiveDate: "2012-07-02",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "PDPA 2012 (No. 26 of 2012), §§ 13, 24, 26A-26E",
+    enforcementMechanism: "PDPC conducts investigations, audits, and assessments. Can issue compliance directions, financial penalties, and public warnings.",
+    penalties: "Financial penalties up to SGD 1 million or 10% of annual turnover; Criminal penalties up to 3 years imprisonment; Compliance directions and public warnings",
   },
   {
     id: "sg-employment",
@@ -97,6 +109,9 @@ export const laws: Law[] = [
     effectiveDate: "1968-05-17",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Employment Act (Cap. 91), §§ 17, 36, 38",
+    enforcementMechanism: "Ministry of Manpower (MOM) conducts inspections and investigates complaints. Can levy fines, revoke work passes, and refer for prosecution.",
+    penalties: "Fines up to SGD 5,000 per charge; Imprisonment up to 6 months; Work pass revocation and debarment from hiring foreigners",
   },
   {
     id: "sg-companies",
@@ -116,6 +131,9 @@ export const laws: Law[] = [
     effectiveDate: "1967-01-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Companies Act (Cap. 50), §§ 18, 22, 145",
+    enforcementMechanism: "ACRA handles registration and compliance. Courts handle disputes. Statutory duties for directors enforced by ACRA and courts.",
+    penalties: "Director liability for breach of duties; Compounding of offenses by ACRA; Court-ordered remedies",
   },
   // Indonesia
   {
@@ -136,6 +154,9 @@ export const laws: Law[] = [
     effectiveDate: "2020-11-02",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Omnibus Law No. 11/2020, Art. 81; Manpower Law No. 13/2003, §§ 151-155",
+    enforcementMechanism: "Ministry of Manpower conducts inspections. Provincial and national level enforcement. Constitutional Court challenges ongoing.",
+    penalties: "Fines IDR 100 million-2 billion; Criminal penalties up to 4 years imprisonment; Business licensing revocation",
   },
   {
     id: "id-pdp",
@@ -155,6 +176,9 @@ export const laws: Law[] = [
     effectiveDate: "2024-10-17",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "UU No. 27/2022, §§ 21, 34, 67",
+    enforcementMechanism: "Kominfo oversees enforcement during transition. Dedicated supervisory body to be established. Inter-ministerial coordination.",
+    penalties: "Administrative fines up to 2% of annual revenue; Criminal penalties up to 5 years imprisonment",
   },
   // Philippines
   {
@@ -175,6 +199,9 @@ export const laws: Law[] = [
     effectiveDate: "2012-09-12",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "RA 10173, §§ 12, 20-21",
+    enforcementMechanism: "National Privacy Commission (NPC) investigates breaches, conducts motu proprio investigations, and issues compliance orders.",
+    penalties: "Administrative fines PHP 500,000-5 million; Criminal penalties 1-6 years imprisonment; Actual, moral, and exemplary damages",
   },
   {
     id: "ph-labor",
@@ -194,6 +221,9 @@ export const laws: Law[] = [
     effectiveDate: "1974-11-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "PD 442 (Labor Code), §§ 82-89, 288",
+    enforcementMechanism: "Department of Labor and Employment (DOLE) conducts inspections. National Labor Relations Commission handles disputes.",
+    penalties: "Imprisonment 1 month to 1 year; Fines PHP 1,000-10,000; Back wages and reinstatement",
   },
   // Vietnam
   {
@@ -214,6 +244,9 @@ export const laws: Law[] = [
     effectiveDate: "2021-01-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Labor Code No. 45/2019/QH14, §§ 55-68",
+    enforcementMechanism: "Ministry of Labour, Invalids and Social Affairs (MOLISA) oversees enforcement. Provincial labour inspectors conduct investigations.",
+    penalties: "Fines VND 1-20 million depending on violation; Criminal penalties for serious violations",
   },
   {
     id: "vn-cybersecurity",
@@ -233,6 +266,9 @@ export const laws: Law[] = [
     effectiveDate: "2019-01-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Cybersecurity Law 2018, Art. 26",
+    enforcementMechanism: "Ministry of Public Security oversees enforcement. Can order content removal and data localization compliance.",
+    penalties: "Fines up to VND 100 million; Platform access blocking; Cross-border transfer restrictions",
   },
   // Malaysia
   {
@@ -253,6 +289,9 @@ export const laws: Law[] = [
     effectiveDate: "2013-11-15",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "PDPA 2010 (Act 709), §§ 6, 11, 40",
+    enforcementMechanism: "Department of Personal Data Protection (JPDP) receives complaints and conducts investigations. Can issue compliance directions.",
+    penalties: "Fines up to MYR 300,000; Imprisonment up to 2 years; Compliance directions",
   },
   {
     id: "my-companies",
@@ -272,6 +311,9 @@ export const laws: Law[] = [
     effectiveDate: "2017-01-01",
     lastVerified: "2025-01-01",
     status: "active",
+    legalCitation: "Companies Act 2016, §§ 19, 22",
+    enforcementMechanism: "Companies Commission of Malaysia (SSM) handles registration and compliance. Courts handle disputes.",
+    penalties: "Director liability for breach of duties; Administrative penalties; Court-ordered remedies",
   },
 ];
 

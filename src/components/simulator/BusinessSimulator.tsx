@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { countries } from "@/data/countries";
 import { businessSteps, type ScenarioChoice } from "@/data/scenarios/business";
+import { legalScenarios } from "@/data/legal-scenarios";
+import { getEnforcementByCountry } from "@/data/enforcement-data";
 import { cn } from "@/lib/utils";
+import { LegalMemo } from "./LegalMemo";
+import { Badge } from "@/components/ui/badge";
+import { IracAnalysisCard } from "@/components/compare/IracAnalysis";
 
 interface Selections {
   age: number;
@@ -18,6 +23,19 @@ interface StepResult {
   choiceId: string;
   choice: ScenarioChoice;
 }
+
+const countryIds: Record<string, string> = {
+  Thailand: "TH",
+  Singapore: "SG",
+  Indonesia: "ID",
+  Philippines: "PH",
+  Vietnam: "VN",
+  Malaysia: "MY",
+  Cambodia: "KH",
+  Laos: "LA",
+  Myanmar: "MM",
+  Brunei: "BN",
+};
 
 export default function BusinessSimulator() {
   const [phase, setPhase] = useState<"setup" | "running" | "results">("setup");
@@ -80,6 +98,9 @@ export default function BusinessSimulator() {
   };
 
   const selectedCountry = countries.find((c) => c.id === selections.country);
+  const countryCode = selectedCountry ? countryIds[selectedCountry.name] : "TH";
+  const enforcement = countryCode ? getEnforcementByCountry(countryCode) : [];
+  const startScenario = legalScenarios.find((s) => s.id === "start-company");
 
   // Setup phase
   if (phase === "setup") {
@@ -186,6 +207,24 @@ export default function BusinessSimulator() {
                   {selectedCountry.business.easeOfDoingBusiness}
                 </span>
               </div>
+              {/* Legal framework preview */}
+              <div className="mt-3 border-t border-border pt-3">
+                <p className="text-[10px] font-semibold text-muted uppercase tracking-wide">Legal Framework</p>
+                <div className="mt-1 grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <span className="text-muted">Data Protection:</span>{" "}
+                    <span className="font-medium">{selectedCountry.law.dataProtection}/100</span>
+                  </div>
+                  <div>
+                    <span className="text-muted">Corporate:</span>{" "}
+                    <span className="font-medium">{selectedCountry.law.corporateLaw}/100</span>
+                  </div>
+                  <div>
+                    <span className="text-muted">Employment:</span>{" "}
+                    <span className="font-medium">{selectedCountry.law.employmentLaw}/100</span>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
@@ -204,6 +243,7 @@ export default function BusinessSimulator() {
   if (phase === "running") {
     const step = businessSteps[currentStep];
     const progress = ((currentStep + 1) / businessSteps.length) * 100;
+    const countryEffects = step.choices[0].countryEffects?.[selectedCountry?.code || "TH"];
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
@@ -228,19 +268,31 @@ export default function BusinessSimulator() {
           </h2>
           <p className="mt-2 text-sm text-muted">{step.description}</p>
 
-          {/* Country-specific context */}
-          {selectedCountry && (
-            <div className="mt-4 border-l-2 border-accent pl-4">
+          {/* Country-specific legal context */}
+          {selectedCountry && countryCode && (
+            <div className="mt-4 border-l-2 border-accent pl-4 space-y-3">
               <p className="text-xs font-semibold text-ink">
-                In {selectedCountry.name}:
+                Legal Analysis — {selectedCountry.name}:
               </p>
-              <ul className="mt-1 space-y-1">
-                {step.choices[0].countryEffects?.[selectedCountry.code]?.map((effect, i) => (
-                  <li key={i} className="text-xs text-muted">
-                    • <span className="font-medium">{effect.field}:</span> {effect.detail}
-                  </li>
-                ))}
-              </ul>
+              {countryEffects?.map((effect, i) => (
+                <div key={i} className="text-xs text-muted">
+                  <span className="font-medium text-ink">{effect.field}:</span> {effect.detail}
+                </div>
+              ))}
+              {/* Statutory citation for this step */}
+              {startScenario?.irac[countryCode] && currentStep <= 1 && (
+                <div className="mt-2 bg-[#000022]/5 p-2 rounded text-xs">
+                  <span className="font-semibold">Citation: </span>
+                  <span className="font-mono">{startScenario.irac[countryCode].citation}</span>
+                </div>
+              )}
+              {/* Enforcement warning for high-impact steps */}
+              {step.choices.some((c) => c.impact.legalComplexity > 50) && enforcement.length > 0 && (
+                <div className="mt-2 bg-red-50 border border-red-200 p-2 rounded text-xs text-red-800">
+                  <span className="font-semibold">Enforcement: </span>
+                  {enforcement[0].enforcementBody} — {enforcement[0].penalties[0]?.description}
+                </div>
+              )}
             </div>
           )}
 
@@ -278,10 +330,7 @@ export default function BusinessSimulator() {
             <div key={m.label} className="border border-border p-3">
               <p className="text-[10px] text-muted">{m.label}</p>
               <div className="mt-1 h-1.5 w-full bg-surface">
-                <div
-                  className="h-full bg-accent"
-                  style={{ width: `${m.value}%` }}
-                />
+                <div className="h-full bg-accent" style={{ width: `${m.value}%` }} />
               </div>
               <p className="mt-0.5 text-xs font-semibold text-ink">{Math.round(m.value)}</p>
             </div>
@@ -292,6 +341,11 @@ export default function BusinessSimulator() {
   }
 
   // Results phase
+  const memoAnswers: Record<string, string> = {};
+  if (selectedCountry && countryCode) {
+    memoAnswers[countryCode] = `A ${selections.age}-year-old founder with ${selections.founders} co-founder(s) and $${selections.capital.toLocaleString()} capital is forming a ${selections.businessType} in ${selectedCountry.name}. Key decisions: ${results.map((r) => r.choice.label).join("; ")}.`;
+  }
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-ink">
@@ -324,19 +378,8 @@ export default function BusinessSimulator() {
           <div key={m.label} className="border border-border p-4 text-center">
             <div className="relative mx-auto h-16 w-16">
               <svg className="h-16 w-16 -rotate-90" viewBox="0 0 36 36">
-                <path
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  stroke="#F0F0F0"
-                  strokeWidth="3"
-                />
-                <path
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  stroke="#EABA6B"
-                  strokeWidth="3"
-                  strokeDasharray={`${m.value}, 100`}
-                />
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F0F0F0" strokeWidth="3" />
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#EABA6B" strokeWidth="3" strokeDasharray={`${m.value}, 100`} />
               </svg>
               <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-ink">
                 {m.value}
@@ -347,6 +390,20 @@ export default function BusinessSimulator() {
         ))}
       </div>
 
+      {/* IRAC Analysis for selected country */}
+      {selectedCountry && countryCode && startScenario?.irac[countryCode] && (
+        <div className="mt-10">
+          <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-ink mb-4">
+            Legal Analysis: Starting a Company in {selectedCountry.name}
+          </h2>
+          <IracAnalysisCard
+            countryCode={countryCode}
+            countryName={`${selectedCountry.flag} ${selectedCountry.name}`}
+            analysis={startScenario.irac[countryCode]}
+          />
+        </div>
+      )}
+
       {/* Decision timeline */}
       <div className="mt-10 border-t border-border pt-8">
         <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-ink">
@@ -355,6 +412,7 @@ export default function BusinessSimulator() {
         <div className="mt-4 space-y-4">
           {results.map((r, i) => {
             const step = businessSteps.find((s) => s.id === r.stepId);
+            const stepCountryEffects = step?.choices[0].countryEffects?.[selectedCountry?.code || "TH"];
             return (
               <div key={i} className="flex gap-4">
                 <div className="flex flex-col items-center">
@@ -363,15 +421,37 @@ export default function BusinessSimulator() {
                   </div>
                   {i < results.length - 1 && <div className="mt-1 h-4 w-px bg-border" />}
                 </div>
-                <div className="pb-4">
+                <div className="pb-4 flex-1">
                   <p className="text-sm font-semibold text-ink">{step?.title}</p>
                   <p className="mt-1 text-xs text-muted">{r.choice.label}</p>
                   <p className="mt-0.5 text-[10px] text-muted">{r.choice.description}</p>
+                  {stepCountryEffects && stepCountryEffects.length > 0 && (
+                    <div className="mt-2 bg-[#000022]/5 p-2 rounded text-[10px] text-muted">
+                      {stepCountryEffects.map((e, j) => (
+                        <div key={j}>
+                          <span className="font-medium">{e.field}:</span> {e.detail}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
+      </div>
+
+      {/* Legal Memo */}
+      <div className="mt-10">
+        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-ink mb-4">
+          Professional Legal Memorandum
+        </h2>
+        <LegalMemo
+          scenarioTitle="Starting a Technology Business"
+          scenarioDescription={`A ${selections.age}--year-old wants to form a ${selections.businessType} in ${selectedCountry?.name || "Southeast Asia"} with ${selections.founders} founder(s) and $${selections.capital.toLocaleString()} in capital.`}
+          selectedCountries={selectedCountry ? [{ code: countryCode, name: selectedCountry.name }] : []}
+          answers={memoAnswers}
+        />
       </div>
 
       {/* Lessons */}
