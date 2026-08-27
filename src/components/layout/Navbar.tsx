@@ -24,6 +24,7 @@ const navItems = [
   {
     label: "Data",
     children: [
+      { href: "/data/lab", label: "Data Lab" },
       { href: "/data/index", label: "Youth Index" },
       { href: "/data/index/build", label: "Build Your Index" },
       { href: "/data/youth", label: "Youth Voice Map" },
